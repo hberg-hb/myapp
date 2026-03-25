@@ -16,6 +16,6 @@ EXPOSE 3000
 CMD ["npm", "run", "dev"]
 
 # here somethings to see, - 
-    # •	RUN → used to prepare the image
-	# •	CMD → used to run the container
+# •	RUN → used to prepare the image
+# •	CMD → used to run the container
 # RUN is used during image build and must complete, while CMD defines the command that runs when the container starts. Using RUN npm run dev is wrong because it tries to start the app during build instead of at runtime.
