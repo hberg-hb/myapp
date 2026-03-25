@@ -1,0 +1,21 @@
+# FROM node - you can use this if you want the latest version of the node.
+# And here below if u see, if u want a specific version than u have to add the tag
+FROM node:20
+
+# this below creates the the dir named `dockapp` inside the container
+WORKDIR /dockapp
+
+# this below means, the first dot refers to source and the second one refers to destination so, you can also write `COPY . /dockapp` and since we already mentioned that our working directory is `dockapp` so, we can simply use the syntax as `COPY . .`
+COPY . .
+
+RUN npm install
+
+# so, this below command of `EXPOSE 3000` is actually `EXPOSE port` which means the application inside the docker container will run on port 3000 inside the container and it ins't directly accessible to your local machine.
+EXPOSE 3000
+
+CMD ["npm", "run", "dev"]
+
+# here somethings to see, - 
+    # •	RUN → used to prepare the image
+	# •	CMD → used to run the container
+# RUN is used during image build and must complete, while CMD defines the command that runs when the container starts. Using RUN npm run dev is wrong because it tries to start the app during build instead of at runtime.
